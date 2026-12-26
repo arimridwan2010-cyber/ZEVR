@@ -1,0 +1,37 @@
+plugins {
+    id 'java'
+}
+
+group = 'gg.zevr'
+version = '0.1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        url = 'https://repo.opencollab.dev/maven-snapshots/'
+    }
+    maven {
+        url = 'https://repo.minebench.de/'
+    }
+}
+
+dependencies {
+    implementation 'org.cloudburstmc.protocol:bedrock-connection:3.0.0.Beta14-SNAPSHOT'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.12.2'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+apply plugin: 'application'
+
+application {
+    mainClass = 'gg.zevr.Main'
+}
